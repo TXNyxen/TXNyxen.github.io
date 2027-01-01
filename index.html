@@ -25,10 +25,44 @@
       var t = JSON.parse(localStorage.getItem('txs:theme') || '"neon"');
       if (['neon', 'amethyst', 'emerald', 'gold', 'ice'].indexOf(t) >= 0) root.dataset.theme = t;
     } catch (e) {}
+    try {
+      var seenIntro = sessionStorage.getItem('txs:introSeen');
+      var rmIntro = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!seenIntro && !rmIntro) {
+        root.classList.add('intro-pending');
+        // Seguridad: si algo falla, no dejar la web bloqueada
+        setTimeout(function () {
+          root.classList.remove('intro-pending', 'intro-lock');
+          var el = document.getElementById('intro');
+          if (el) el.style.display = 'none';
+        }, 8000);
+      }
+    } catch (e) {}
   })();
 </script>
 </head>
 <body>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Presentación de TXNyxen Dev Studio">
+  <div class="intro-bg" aria-hidden="true"></div>
+  <div class="intro-scan" aria-hidden="true"></div>
+  <button type="button" class="intro-skip" id="intro-skip" data-silent>Saltar intro →</button>
+  <div class="intro-stage">
+    <div class="intro-logo">
+      <span class="intro-ring" aria-hidden="true"></span>
+      <span class="intro-ring r2" aria-hidden="true"></span>
+      <img src="assets/txnyxen-dev.png" alt="TXNyxen Dev Studio" width="512" height="341">
+    </div>
+    <div class="intro-kicker pixel">TXNyxen Dev Studio</div>
+    <div class="intro-title" aria-label="Gamer, creador, comunidad">
+      <span class="intro-word w1">GAMER</span><span class="intro-dot" aria-hidden="true">·</span><span class="intro-word w2">CREADOR</span><span class="intro-dot" aria-hidden="true">·</span><span class="intro-word w3">COMUNIDAD</span>
+    </div>
+    <div class="intro-tag">Archivos, herramientas y proyectos gratis para la comunidad</div>
+    <div class="intro-bar" aria-hidden="true"><span class="intro-fill"></span></div>
+    <div class="intro-hint">🎵 Toca la pantalla para activar el sonido</div>
+  </div>
+</div>
+
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <header class="topbar">
@@ -280,6 +314,7 @@
             <span class="lbl">Partículas de fondo <small>Pixels de colores flotando en la pantalla</small></span>
           </label>
           <p class="tiny">💡 Consejo: haz clic en la imagen principal para una pequeña sorpresa. Y prueba a cambiar de tema con la música puesta 🎵</p>
+          <p class="tiny"><button type="button" class="btn small" id="replay-intro">▶ Ver la presentación otra vez</button></p>
         </div>
       </div>
     </div>

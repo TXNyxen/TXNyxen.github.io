@@ -80,7 +80,13 @@
     coin: function () { sfxTone(988, 0.09, 'square', 0.1); sfxTone(1319, 0.32, 'square', 0.09, 0.08); },
     theme: function () { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { sfxTone(f, 0.14, 'triangle', 0.09, i * 0.06); }); },
     on: function () { sfxTone(523, 0.12, 'square', 0.08, 0, 1046); },
-    off: function () { sfxTone(523, 0.12, 'square', 0.08, 0, 261); }
+    off: function () { sfxTone(523, 0.12, 'square', 0.08, 0, 261); },
+    intro: function () {
+      sfxTone(196, 0.55, 'triangle', 0.07, 0, 98);
+      [392, 523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { sfxTone(f, 0.24, 'triangle', 0.09, 0.08 + i * 0.085); });
+      sfxTone(1567.98, 0.55, 'sine', 0.06, 0.56);
+      sfxTone(2093, 0.7, 'sine', 0.04, 0.68);
+    }
   };
 
   /* ---------- Música chiptune generada en vivo ---------- */
@@ -158,6 +164,104 @@
   ['pointerdown', 'keydown'].forEach(function (ev) {
     window.addEventListener(ev, unlockAudio, { passive: true });
   });
+
+  /* ---------- Intro estilo vídeo ---------- */
+  var intro = $('intro');
+  var introSkip = $('intro-skip');
+  var replayIntroBtn = $('replay-intro');
+  var introDone = false;
+  var introPlayedSound = false;
+
+  function playIntroSoundOnce() {
+    if (introPlayedSound || !intro || introDone) return;
+    if (!settings.sfx) { introPlayedSound = true; intro.classList.add('hint-off'); return; }
+    ensureAudio();
+    if (!actx) { introPlayedSound = true; return; }
+    // Se programa aunque el contexto esté arrancando; sonará al reanudarse
+    introPlayedSound = true;
+    sfx.intro();
+    intro.classList.add('hint-off');
+  }
+
+  function finishIntro() {
+    if (!intro || introDone) return;
+    introDone = true;
+    try { sessionStorage.setItem('txs:introSeen', '1'); } catch (e) {}
+    root.classList.remove('intro-lock');
+    root.classList.remove('intro-pending');
+    intro.classList.remove('run');
+    intro.classList.add('out');
+    var cleaned = false;
+    var cleanup = function () {
+      if (cleaned) return;
+      cleaned = true;
+      intro.style.display = 'none';
+      intro.classList.remove('out');
+    };
+    intro.addEventListener('animationend', function (e) {
+      if (e.target === intro) cleanup();
+    });
+    setTimeout(cleanup, 950);
+  }
+
+  function startIntro() {
+    if (!intro) return;
+    introDone = false;
+    introPlayedSound = false;
+    root.classList.add('intro-pending');
+    root.classList.add('intro-lock');
+    intro.style.display = '';
+    intro.classList.remove('out', 'hint-off');
+    // Reinicia la animación
+    intro.classList.remove('run');
+    void intro.offsetWidth;
+    intro.classList.add('run');
+    // Auto-cierre (como un vídeo corto)
+    clearTimeout(startIntro._t);
+    startIntro._t = setTimeout(finishIntro, 3900);
+  }
+
+  if (intro && root.classList.contains('intro-pending')) {
+    root.classList.add('intro-lock');
+    // Arranca la animación en el siguiente frame
+    requestAnimationFrame(function () {
+      intro.classList.add('run');
+      startIntro._t = setTimeout(finishIntro, 3900);
+    });
+    // Primer toque/clic: activa sonido (unlockAudio ya corre) y reproduce el jingle de intro
+    var introUnlock = function () { playIntroSoundOnce(); };
+    window.addEventListener('pointerdown', introUnlock, { passive: true });
+    window.addEventListener('keydown', introUnlock);
+  }
+
+  if (introSkip) {
+    introSkip.addEventListener('click', function (e) {
+      e.stopPropagation();
+      ensureAudio();
+      sfx.click();
+      finishIntro();
+    });
+  }
+
+  // Clic en cualquier parte de la intro: activa el sonido (el botón Saltar y el timer la cierran)
+  if (intro) {
+    intro.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#intro-skip')) return;
+      playIntroSoundOnce();
+    });
+  }
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && intro && !introDone && root.classList.contains('intro-lock')) finishIntro();
+  });
+
+  if (replayIntroBtn) {
+    replayIntroBtn.addEventListener('click', function () {
+      try { sessionStorage.removeItem('txs:introSeen'); } catch (e) {}
+      window.scrollTo(0, 0);
+      startIntro();
+    });
+  }
   /* ---------- Interfaz y ajustes ---------- */
   function $(id) { return document.getElementById(id); }
   var soundBtn = $('sound-btn'), soundLabel = $('sound-label');
