@@ -406,6 +406,19 @@
   });
   document.addEventListener('click', function (e) {
     if (!e.target || !e.target.closest) return;
+    // Botones de "invítame a un café": moneditas + confeti dorado
+    var coffee = e.target.closest('.js-coffee');
+    if (coffee) {
+      ensureAudio();
+      sfx.coin();
+      var r = coffee.getBoundingClientRect();
+      for (var k = 0; k < 3; k++) {
+        (function (kk) {
+          setTimeout(function () { burst(r.left + r.width * (0.25 + 0.25 * kk), r.top + r.height / 2, 9); }, kk * 110);
+        })(k);
+      }
+      return;
+    }
     var t = e.target.closest('a, button');
     if (!t || t.hasAttribute('data-silent') || t.closest('.hero-art')) return;
     sfx.click();
@@ -464,10 +477,20 @@
         });
       });
     }, { rootMargin: '-38% 0px -55% 0px' });
-    ['inicio', 'sobre-mi', 'hago', 'proyectos', 'personaliza', 'contacto'].forEach(function (id) {
+    ['inicio', 'sobre-mi', 'hago', 'proyectos', 'apoyame', 'personaliza', 'contacto'].forEach(function (id) {
       var s = document.getElementById(id);
       if (s) spy.observe(s);
     });
+  }
+
+  /* ---------- Botón flotante de café: aparecer tras bajar un poco ---------- */
+  var fab = document.querySelector('.fab-coffee');
+  if (fab) {
+    var updateFab = function () {
+      fab.classList.toggle('show', window.scrollY > 320);
+    };
+    window.addEventListener('scroll', updateFab, { passive: true });
+    updateFab();
   }
 
   /* ---------- Año y estado inicial ---------- */

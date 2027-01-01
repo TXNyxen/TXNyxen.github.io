@@ -4,6 +4,7 @@ Página personal de **TXNyxen**: gamer apasionado por crear archivos, herramient
 
 - 🌐 **Web:** https://txnyxen.github.io/
 - 🐙 **GitHub:** https://github.com/TXNyxen
+- ☕ **Invítame a un café (PayPal):** https://paypal.me/TXNyxen
 
 ## Qué incluye
 
@@ -11,6 +12,7 @@ Página personal de **TXNyxen**: gamer apasionado por crear archivos, herramient
 - **Sonido generado en vivo** con Web Audio (sin archivos externos): música chiptune y efectos de clic, hover y monedas.
 - **Personalización:** 5 temas de colores (Neón, Amatista, Esmeralda, Dorado, Hielo), volumen, música, efectos y partículas. Todo se guarda en el navegador.
 - Sección de proyectos con **MineColab Studio**, descripción personal, enlaces a GitHub y contacto.
+- Sección **«¿Me invitas a un café?»** con botón de PayPal, más un botón flotante de café y otro en la portada (con sonido de monedas y confeti al pulsar).
 - HTML + CSS + JavaScript sin dependencias (solo Google Fonts).
 
 ## Archivos
