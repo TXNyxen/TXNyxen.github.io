@@ -218,7 +218,7 @@
     intro.classList.add('run');
     // Auto-cierre (como un vídeo corto)
     clearTimeout(startIntro._t);
-    startIntro._t = setTimeout(finishIntro, 3900);
+    startIntro._t = setTimeout(finishIntro, 3400);
   }
 
   if (intro && root.classList.contains('intro-pending')) {
@@ -226,7 +226,7 @@
     // Arranca la animación en el siguiente frame
     requestAnimationFrame(function () {
       intro.classList.add('run');
-      startIntro._t = setTimeout(finishIntro, 3900);
+      startIntro._t = setTimeout(finishIntro, 3400);
     });
     // Primer toque/clic: activa sonido (unlockAudio ya corre) y reproduce el jingle de intro
     var introUnlock = function () { playIntroSoundOnce(); };
