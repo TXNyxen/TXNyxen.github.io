@@ -4,7 +4,7 @@ Página personal de **TXNyxen**: gamer apasionado por crear archivos, herramient
 
 - 🌐 **Web:** https://txnyxen.github.io/
 - 🐙 **GitHub:** https://github.com/TXNyxen
-- ☕ **Invítame a un café (PayPal):** https://paypal.me/TXNyxen
+- ☕ **Invítame a un café (PayPal):** https://paypal.me/TXNyxenDEV
 
 ## Qué incluye
 
