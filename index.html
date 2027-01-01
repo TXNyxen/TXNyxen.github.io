@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TXNyxen Dev Studio — Gamer y creador para la comunidad</title>
+<meta name="description" content="TXNyxen Dev Studio: soy TXNyxen, gamer apasionado por crear archivos, herramientas y proyectos gratis para ayudar a la comunidad. Minecraft, código abierto y mucho cariño.">
+<meta name="theme-color" content="#05060f">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TXNyxen Dev Studio">
+<meta property="og:description" content="Gamer apasionado por crear archivos y proyectos para ayudar a la comunidad. Minecraft, código abierto y mucho cariño.">
+<meta property="og:image" content="assets/txnyxen-dev.png">
+<link rel="icon" type="image/png" href="assets/txnyxen-dev.png">
+<link rel="apple-touch-icon" href="assets/txnyxen-dev.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    try {
+      var t = JSON.parse(localStorage.getItem('txs:theme') || '"neon"');
+      if (['neon', 'amethyst', 'emerald', 'gold', 'ice'].indexOf(t) >= 0) root.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#inicio">
+      <img src="assets/txnyxen-dev.png" alt="Logo de TXNyxen Dev Studio">
+      <span>TXNyxen <b>Dev Studio</b></span>
+    </a>
+    <nav class="mainnav" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#hago">Lo que hago</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#personaliza">Personaliza</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="pill" id="sound-btn" data-silent aria-pressed="true" title="Activar o desactivar el sonido">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="sound-label">Sonido</span>
+      </button>
+      <a class="btn small top-gh" href="https://github.com/TXNyxen" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="inicio">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="kicker pixel">GAMER · CREADOR · COMUNIDAD</span>
+          <h1>TXNyxen <span class="grad">Dev Studio</span></h1>
+          <p class="typed"><span id="typed">Archivos y herramientas para la comunidad.</span><span class="caret" aria-hidden="true">▌</span></p>
+          <p class="lead">Soy <b>TXNyxen</b>, gamer apasionado por crear archivos, herramientas y proyectos que ayudan a la comunidad. Todo lo que sale de aquí es <b>gratis</b>, <b>abierto</b> y hecho con mucho cariño. 🎮💜</p>
+          <div class="cta">
+            <a class="btn primary" href="#proyectos">🚀 Ver mis proyectos</a>
+            <a class="btn" href="https://github.com/TXNyxen" target="_blank" rel="noopener">🐙 Sígueme en GitHub</a>
+            <a class="btn ghost" href="#personaliza">🎨 Personaliza</a>
+          </div>
+          <div class="hero-chips">
+            <span class="chip">🎮 Gamer</span>
+            <span class="chip">🧩 Creador</span>
+            <span class="chip">⛏️ Minecraft</span>
+            <span class="chip">💜 Open Source</span>
+          </div>
+        </div>
+
+        <div class="hero-art" id="hero-art">
+          <span class="float-emoji e1" aria-hidden="true">✨</span>
+          <span class="float-emoji e2" aria-hidden="true">💎</span>
+          <span class="float-emoji e3" aria-hidden="true">⛏️</span>
+          <span class="float-emoji e4" aria-hidden="true">👑</span>
+          <span class="float-emoji e5" aria-hidden="true">⚔️</span>
+          <span class="float-emoji e6" aria-hidden="true">🟩</span>
+          <div class="hero-tilt" id="hero-tilt">
+            <img class="hero-img" id="hero-img" src="assets/txnyxen-dev.png" width="512" height="341" alt="TXNyxen Dev: personaje gamer con corona, espada de Minecraft y el texto TXNYXEN DEV">
+          </div>
+          <div class="bubble" id="bubble" role="status"></div>
+        </div>
+      </div>
+
+      <div class="stats reveal" aria-label="Datos rápidos">
+        <div class="stat"><div class="stat-num" data-count="2" data-suffix="+">2+</div><div class="stat-lbl">Proyectos publicados</div></div>
+        <div class="stat"><div class="stat-num" data-count="100" data-suffix="%">100%</div><div class="stat-lbl">Pasión por crear</div></div>
+        <div class="stat"><div class="stat-num">0 €</div><div class="stat-lbl">Todo gratis</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">Café consumido</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">Sobre mi</span>
+        <h2>Un gamer que disfruta compartiendo</h2>
+      </div>
+      <div class="about reveal">
+        <div class="about-photo">
+          <img src="assets/txnyxen-dev.png" alt="TXNyxen Dev" loading="lazy">
+        </div>
+        <div class="about-text">
+          <p>Soy <b>TXNyxen</b>, un gamer al que le encanta trastear, romper cosas y arreglarlas hasta que funcionan. Empecé creando archivos y utilidades para mí y para mis amigos, y cuando vi que de verdad servían, decidí compartirlos con todo el mundo.</p>
+          <p>Hoy dedico mi tiempo libre a construir herramientas, servidores y recursos que hacen la vida más fácil a otros jugadores y creadores: desde <b>MineColab Studio</b>, un servidor de Minecraft en Google Colab con el mundo guardado en Drive, hasta pequeños proyectos que nacen de la chispa de una idea.</p>
+          <p>No busco que todo sea perfecto: busco que <b>te sirva</b>, que te divierta y que te ahorre tiempo. Si algo me ayuda a mí, lo comparto contigo. Porque la comunidad se construye entre todos. 💜</p>
+          <div class="chips">
+            <span class="chip">🎮 Gamer de corazón</span>
+            <span class="chip">🧩 Creador de archivos</span>
+            <span class="chip">⛏️ Minecraftero</span>
+            <span class="chip">💻 Código abierto</span>
+            <span class="chip">🌍 Ayudo a la comunidad</span>
+            <span class="chip">☕ Café infinito</span>
+          </div>
+          <blockquote class="quote">«Si me sirve a mí, te sirve a ti. Por eso lo comparto.»<span>— TXNyxen</span></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hago">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">Lo que hago</span>
+        <h2>Archivos y proyectos para la comunidad</h2>
+        <p>Todo lo que ves aquí nace de las ganas de aprender y de echar una mano. Gratis, explicado de forma sencilla y abierto para cualquiera.</p>
+      </div>
+      <div class="grid4">
+        <article class="card reveal" style="--d:.0s"><div class="ic">🛠️</div><h3>Archivos y herramientas</h3><p>Utilidades, scripts y archivos hechos a mano para que tus juegos y proyectos funcionen justo como quieres.</p></article>
+        <article class="card reveal" style="--d:.08s"><div class="ic">⛏️</div><h3>Servidores y Minecraft</h3><p>Montajes, configuraciones y servidores listos para jugar con amigos. Como MineColab Studio.</p></article>
+        <article class="card reveal" style="--d:.16s"><div class="ic">🧪</div><h3>Experimentos open source</h3><p>Pruebo ideas nuevas, las comparto en GitHub y las mejoro con tus comentarios y sugerencias.</p></article>
+        <article class="card reveal" style="--d:.24s"><div class="ic">🤝</div><h3>Ayuda a la comunidad</h3><p>Recursos gratis, explicados de forma sencilla y disponibles para cualquier jugador o creador que los necesite.</p></article>
+      </div>
+    </div>
+  </section>
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">Proyectos</span>
+        <h2>Cosas que he ido creando</h2>
+        <p>Proyectos reales, publicados y listos para usar. Y lo que está por venir…</p>
+      </div>
+      <div class="proj-grid">
+        <article class="proj featured reveal">
+          <div class="proj-main">
+            <span class="badge">★ Proyecto destacado</span>
+            <h3>⛏️ MineColab Studio</h3>
+            <p>Tu servidor de <b>Minecraft en Google Colab</b>: el mundo se guarda en <b>Google Drive</b>, se conecta con <b>play it</b> y trae 4 motores (Paper, Vanilla, Purpur y Fabric), autoguardado cada 60 s y un panel propio con temas, consola y barra de progreso.</p>
+            <div class="chips">
+              <span class="chip">Minecraft</span>
+              <span class="chip">Python</span>
+              <span class="chip">Google Colab</span>
+              <span class="chip">Open Source</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn primary" href="https://github.com/TXNyxen/minecolab-studio" target="_blank" rel="noopener">🐙 Ver en GitHub</a>
+              <a class="btn" href="https://txnyxen.github.io/minecolab-studio/" target="_blank" rel="noopener">🌐 Página web</a>
+              <a class="btn ghost" href="https://colab.research.google.com/github/TXNyxen/minecolab-studio/blob/main/MineColab_Studio.ipynb" target="_blank" rel="noopener">▶ Abrir en Colab</a>
+            </div>
+          </div>
+          <div class="proj-art" aria-hidden="true">
+            <div class="mini-console">
+              <div class="mc-bar"><i></i><i></i><i></i><span>MineColab Studio</span></div>
+              <pre><span class="p">$</span> iniciar servidor
+<span class="ok">✔</span> Java 21 listo
+<span class="ok">✔</span> Mundo en Google Drive
+<span class="ok">✔</span> Túnel play it conectado
+<span class="hl">▶ Servidor online · paper-1.21.8</span><span class="mc-caret"></span></pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj reveal" style="--d:.08s">
+          <span class="badge">★ Esta web</span>
+          <h3>💜 TXNyxen Dev Studio</h3>
+          <p>La página que estás viendo: <b>HTML, CSS y JavaScript</b> hechos a mano, con sonido, temas de colores y animaciones. Personal, gamer y para la comunidad, como todo lo demás.</p>
+          <div class="chips">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+          </div>
+          <div class="proj-foot">
+            <a class="btn small" href="https://github.com/TXNyxen/TXNyxen.github.io" target="_blank" rel="noopener">🐙 Ver en GitHub</a>
+            <a class="btn small ghost" href="#personaliza">🎨 Personalizarla</a>
+          </div>
+        </article>
+
+        <article class="proj reveal" style="--d:.16s">
+          <span class="badge">★ En el horno</span>
+          <h3>🧪 Próximos proyectos</h3>
+          <p>Todavía estoy dándole vueltas a la siguiente idea: más herramientas y recursos para la comunidad. <b>Sígueme en GitHub</b> para verlos antes que nadie.</p>
+          <div class="chips">
+            <span class="chip">Muy pronto…</span>
+            <span class="chip">Hecho con cariño</span>
+          </div>
+          <div class="proj-foot">
+            <a class="btn small primary" href="https://github.com/TXNyxen" target="_blank" rel="noopener">🐙 Seguir en GitHub</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="personaliza">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">Personaliza</span>
+        <h2>Hazla tuya</h2>
+        <p>Cambia los colores, la música y los efectos a tu gusto. Tus ajustes se guardan en este navegador para la próxima vez.</p>
+      </div>
+      <div class="custom-grid reveal">
+        <div class="custom-card">
+          <h3>🎨 Tema de colores</h3>
+          <div class="swatches" id="swatches" role="group" aria-label="Elige un tema de colores">
+            <button type="button" class="swatch" data-theme="neon" data-silent aria-pressed="false"><span class="sw-dot" style="background:linear-gradient(135deg,#22d3ee,#a855f7,#f472b6)"></span><span class="sw-name">Neón</span></button>
+            <button type="button" class="swatch" data-theme="amethyst" data-silent aria-pressed="false"><span class="sw-dot" style="background:linear-gradient(135deg,#c084fc,#7c3aed,#f0abfc)"></span><span class="sw-name">Amatista</span></button>
+            <button type="button" class="swatch" data-theme="emerald" data-silent aria-pressed="false"><span class="sw-dot" style="background:linear-gradient(135deg,#34d399,#10b981,#6ee7b7)"></span><span class="sw-name">Esmeralda</span></button>
+            <button type="button" class="swatch" data-theme="gold" data-silent aria-pressed="false"><span class="sw-dot" style="background:linear-gradient(135deg,#fbbf24,#f97316,#ef4444)"></span><span class="sw-name">Dorado</span></button>
+            <button type="button" class="swatch" data-theme="ice" data-silent aria-pressed="false"><span class="sw-dot" style="background:linear-gradient(135deg,#93c5fd,#818cf8,#67e8f9)"></span><span class="sw-name">Hielo</span></button>
+          </div>
+        </div>
+        <div class="custom-card">
+          <h3>🔊 Sonido</h3>
+          <label class="switch">
+            <input type="checkbox" id="opt-music" checked>
+            <span class="track" aria-hidden="true"></span>
+            <span class="lbl">Música de fondo <small>Chiptune generado en vivo</small></span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="opt-sfx" checked>
+            <span class="track" aria-hidden="true"></span>
+            <span class="lbl">Efectos de sonido <small>Clics, burbujas y moneditas</small></span>
+          </label>
+          <label class="range-lbl" for="opt-vol">Volumen</label>
+          <input type="range" id="opt-vol" min="0" max="100" value="60">
+        </div>
+        <div class="custom-card wide">
+          <h3>✨ Extras</h3>
+          <label class="switch">
+            <input type="checkbox" id="opt-particles" checked>
+            <span class="track" aria-hidden="true"></span>
+            <span class="lbl">Partículas de fondo <small>Pixels de colores flotando en la pantalla</small></span>
+          </label>
+          <p class="tiny">💡 Consejo: haz clic en la imagen principal para una pequeña sorpresa. Y prueba a cambiar de tema con la música puesta 🎵</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="tag">Comunidad</span>
+        <h2>¿Charlamos?</h2>
+        <p>¿Tienes una idea, una duda o simplemente quieres saludar? La mejor forma de encontrarme es GitHub: ahí publico todo lo que voy creando y respondo cuando puedo.</p>
+      </div>
+      <a class="gh-card reveal" href="https://github.com/TXNyxen" target="_blank" rel="noopener">
+        <span class="gh-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </span>
+        <span class="gh-txt"><b>GitHub de TXNyxen</b><small>@TXNyxen · proyectos, código y novedades</small></span>
+        <span class="gh-arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="contact-actions reveal">
+        <a class="btn primary" href="https://github.com/TXNyxen" target="_blank" rel="noopener">🐙 Sígueme en GitHub</a>
+        <a class="btn" href="https://github.com/TXNyxen?tab=repositories" target="_blank" rel="noopener">📦 Ver mis repositorios</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <img src="assets/txnyxen-dev.png" alt="">
+      <div><b>TXNyxen Dev Studio</b><span>Hecho con 💜, café y muchos clics por TXNyxen</span></div>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/TXNyxen" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://txnyxen.github.io/minecolab-studio/" target="_blank" rel="noopener">MineColab Studio</a>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+    <div class="foot-copy">© <span id="year">2027</span> TXNyxen Dev Studio · Hecho a mano con HTML, CSS y JavaScript · Sin cookies ni anuncios 💜</div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
